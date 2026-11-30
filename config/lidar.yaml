@@ -1,0 +1,9 @@
+/virtual_robot_lidar:
+  ros__parameters:
+    frame_id: laser_link
+    filter_min_m: 0.05
+    filter_max_m: 6.0
+    angle_min_rad: -3.141592653589793
+    angle_max_rad: 3.141592653589793
+    max_hz: 5.0
+    enable_filter: false
