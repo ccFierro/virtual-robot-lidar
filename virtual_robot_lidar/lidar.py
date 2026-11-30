@@ -39,6 +39,10 @@ class Lidar(Node):
                             ("angle_max_rad", math.pi), ("max_hz", 5.0),
                             ("enable_filter", False)):
             self.declare_parameter(name, value)
+        if not 0 < float(self.param("max_hz")) <= 50 or not (
+            0 <= float(self.param("filter_min_m")) <= float(self.param("filter_max_m"))
+        ) or float(self.param("angle_min_rad")) > float(self.param("angle_max_rad")):
+            raise ValueError("Parámetros de filtro o frecuencia LiDAR inválidos")
         self.last_stamp = None
         self.publisher = self.create_publisher(LaserScan, "/scan", qos_profile_sensor_data)
         self.create_subscription(LaserScan, "/hw/lidar_raw", self.on_scan, qos_profile_sensor_data)
